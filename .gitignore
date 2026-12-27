@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*service-account*.json
+*.local.txt
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*serviceAccount*.json
+.npmrc
+*.log

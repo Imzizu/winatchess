@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "annotations.js",
+      "offset": 0,
+      "size": 10358,
+      "sha256": "b38ea8845781a35f9d7c17e033e7224d5bb366b68cb77f97c6cdc6af146d1f4f"
+    },
+    {
+      "path": "app.js",
+      "offset": 10358,
+      "size": 45581,
+      "sha256": "b87f7abbdfdc2ef640ec3c3550ca619771ce5c8c5aaa424a2e6c5a596a7764da"
+    },
+    {
+      "path": "art.js",
+      "offset": 55939,
+      "size": 6702,
+      "sha256": "2c39ca9251f16f43ed3bd62bc032fb2903157242510f1ddc8b8fca1caf7cfc1d"
+    },
+    {
+      "path": "board-arrows.js",
+      "offset": 62641,
+      "size": 2006,
+      "sha256": "1bef851bed6d7c607af477b06a3cceddc8d8ccd0a54f81ce16e61ae48bd77a8e"
+    },
+    {
+      "path": "coach.css",
+      "offset": 64647,
+      "size": 6869,
+      "sha256": "c9f440433c342c6e595c25f0588e1c83014d45be587a66cd59c8d187f4fda0d1"
+    },
+    {
+      "path": "coach.js",
+      "offset": 71516,
+      "size": 5747,
+      "sha256": "8e9d517a5468e8cd917ab7ca11220ee8175cc1650248a3d1a18a4607c6c57573"
+    },
+    {
+      "path": "index.html",
+      "offset": 77263,
+      "size": 10595,
+      "sha256": "36b79422009b1029a32b5e44e29e6253f155731f33caabe2cf49009dcfd150db"
+    },
+    {
+      "path": "lib/chess-tiles-v2.onnx",
+      "offset": 87858,
+      "size": 1289483,
+      "sha256": "883f6a8e639e6d6b6399b3fda0508ad772e3c6f9cefa2e678a13f27b9fa6248d"
+    },
+    {
+      "path": "lib/chess.js",
+      "offset": 1377341,
+      "size": 110311,
+      "sha256": "f5aa1f263b44c552af693c014cba2a99c5197babe408512c0619150999c5a9d3"
+    },
+    {
+      "path": "lib/dmsans.woff2",
+      "offset": 1487652,
+      "size": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "lib/fenshot.js",
+      "offset": 1524584,
+      "size": 39911,
+      "sha256": "3140cfd74b0e670fa7f339196911cd1936df061dce154a6592704261e41901b7"
+    },
+    {
+      "path": "lib/lilita-one-latin-400-normal.woff2",
+      "offset": 1564495,
+      "size": 10388,
+      "sha256": "250ffbe676bc8cf5aa75f77f7fd28854fd58c4959a1be6f06502b64e8aacc020"
+    },
+    {
+      "path": "lib/ort-wasm-simd-threaded.mjs",
+      "offset": 1574883,
+      "size": 24239,
+      "sha256": "94a9543288ad64976f440153de9665cfeaf760afe6fc3c60b6fe89278c30b07d"
+    },
+    {
+      "path": "lib/ort-wasm-simd-threaded.wasm",
+      "offset": 1599122,
+      "size": 13022405,
+      "sha256": "040d52ce5066707a10d45cb9500c35e70a9c2fb33c4fb63428da9ae45b956b97"
+    },
+    {
+      "path": "lib/ort.wasm.min.js",
+      "offset": 14621527,
+      "size": 50166,
+      "sha256": "58aca12394b12a7b545188c974ebda7212f2023acd88a2ae97ef0a88d944c600"
+    },
+    {
+      "path": "lib/stockfish-19-lite-single.js",
+      "offset": 14671693,
+      "size": 28371,
+      "sha256": "273b210e97cb93ac83f41938dc0919187701ef5c01aae3127e2895bbdf7a49dd"
+    },
+    {
+      "path": "lib/stockfish-19-lite-single.wasm",
+      "offset": 14700064,
+      "size": 1845971,
+      "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de"
+    },
+    {
+      "path": "notices.txt",
+      "offset": 16546035,
+      "size": 49395,
+      "sha256": "c36d089bae04db225d807896318f02c3756703ad350352abe91e0a9d3d88f5bf"
+    },
+    {
+      "path": "play-mode.js",
+      "offset": 16595430,
+      "size": 2048,
+      "sha256": "c62fe71ed8e515e013f505a818ab404c3d2b9d6a3d8d4a4b92ea2e44cdd91ecd"
+    },
+    {
+      "path": "play.css",
+      "offset": 16597478,
+      "size": 4839,
+      "sha256": "c1545282ebb9daa4b014ddf919fdec8c44a1b3955e263128d949cd0abd3233b3"
+    },
+    {
+      "path": "style.css",
+      "offset": 16602317,
+      "size": 23525,
+      "sha256": "6db90aa4b07db12e60a033201424ede2c392daed3dbfaa0ac0bf341e7e83fa8f"
+    },
+    {
+      "path": "vision.js",
+      "offset": 16625842,
+      "size": 6391,
+      "sha256": "6feb07c253d16ca9f0c7a863d579f1564de6b11bef0617dec83fde813eed6bae"
+    }
+  ],
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "size": 262144,
+      "sha256": "bcb6a803155531e5555e0261f2da7b4aef76dc77760559b4ab44e6ab02cb3289"
+    },
+    {
+      "name": "part-001.bin",
+      "size": 262144,
+      "sha256": "24b491aabc36fb0c68ccca68c12876c710655e51e9cf3b0073ea0baa6c2cfec9"
+    },
+    {
+      "name": "part-002.bin",
+      "size": 262144,
+      "sha256": "60d08a23d34c3e66b292b8463813660866470cf1c5a4a8668f999237fe0b04db"
+    },
+    {
+      "name": "part-003.bin",
+      "size": 262144,
+      "sha256": "01825985b2b06c448589a9037a2dd9e82322e6f6806d900d22b8e7d731115c99"
+    },
+    {
+      "name": "part-004.bin",
+      "size": 262144,
+      "sha256": "570a02ca99c5a71dcca2ef8c9b6ac1aa748f51dac7a4cb5f015eb9a1f81e86b8"
+    },
+    {
+      "name": "part-005.bin",
+      "size": 262144,
+      "sha256": "3f0da52c56d41ae99f8d388af3c343eaf13900585d7b68356ba4c62dff36f2f3"
+    },
+    {
+      "name": "part-006.bin",
+      "size": 262144,
+      "sha256": "f900b0c6d1299379aca9e47624c16afcdc05b91e3d9545de4ac93d14cb20b5cc"
+    },
+    {
+      "name": "part-007.bin",
+      "size": 262144,
+      "sha256": "2fd9335b8719451ca54f0f068c4edad8ca41ba3279af8e657c425852e886f312"
+    },
+    {
+      "name": "part-008.bin",
+      "size": 262144,
+      "sha256": "3e016d379936017b1cc93c02f580eb3c6ef7daad8d30b5bcbfd0c2398d3a7553"
+    },
+    {
+      "name": "part-009.bin",
+      "size": 262144,
+      "sha256": "0b400803054eb0a1d994b1cf4c8819260f530635549096e3aebea58c4749a6de"
+    },
+    {
+      "name": "part-010.bin",
+      "size": 262144,
+      "sha256": "514c4e99de54c24a616ec07472551b1197ae91add36aab49dfbaf292aca6269a"
+    },
+    {
+      "name": "part-011.bin",
+      "size": 262144,
+      "sha256": "5cad0849091b4bf94124f0ee80dfd222679879ae985be13dc959450fc3fa27a5"
+    },
+    {
+      "name": "part-012.bin",
+      "size": 262144,
+      "sha256": "4c7d096968ce58a186f80b4d20289540374a3a8c333f242804054e0d91a596a8"
+    },
+    {
+      "name": "part-013.bin",
+      "size": 262144,
+      "sha256": "025d7533ad01f3cca8df7efcf07d2af74086f6c2965e2d54652777ff0c7a8b95"
+    },
+    {
+      "name": "part-014.bin",
+      "size": 262144,
+      "sha256": "d0d166ced004d403a11d069ca3822cabb9b5996bd5900c0bc6a73d3de7889481"
+    },
+    {
+      "name": "part-015.bin",
+      "size": 262144,
+      "sha256": "32960436f9524ab259477c26bced6b320cfc937f8b90225d12c119dc8c683ec5"
+    },
+    {
+      "name": "part-016.bin",
+      "size": 262144,
+      "sha256": "3969d8b49a0f15d7d8cafbdc92af04fdf053ae3f2444dcbc4eb8ff798f9a9bc8"
+    },
+    {
+      "name": "part-017.bin",
+      "size": 262144,
+      "sha256": "0fe5c468280b4d2f9aa675c720ec7a8746666c949804a0cab857f90a8ec192ce"
+    },
+    {
+      "name": "part-018.bin",
+      "size": 262144,
+      "sha256": "522b90f83a544858eac6bcf3537a631b58019c41e018837a7ad053a4c4cd596f"
+    },
+    {
+      "name": "part-019.bin",
+      "size": 262144,
+      "sha256": "b5b5cc1f4e5d2d91d91235bd13df937b852cbc977260e08da4fae8632af684e9"
+    },
+    {
+      "name": "part-020.bin",
+      "size": 262144,
+      "sha256": "43ee3148ecb5cb312d060c90a365ee9bfac10e776088678b43b051ea63253201"
+    },
+    {
+      "name": "part-021.bin",
+      "size": 262144,
+      "sha256": "2330c23054723e0124013ef1f5bc23f1e80776888a1a7327e0e0087a1b991747"
+    },
+    {
+      "name": "part-022.bin",
+      "size": 153878,
+      "sha256": "6fb906428a06edec16a8c69c8009463f6f66176afdd384ecd4e1abed7093b5f3"
+    }
+  ],
+  "sha256": "8a4be7c4895c2dcabb26d73b8ce66335c92fc9bc739cc8a5f12d05a0e4fdb950"
+}

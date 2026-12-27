@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111316">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration · Win at Chess</title>
+<link rel="stylesheet" href="/admin.css?v=2">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21v-2a6.5 6.5 0 0 1 13 0v2M16 4.7a3.5 3.5 0 0 1 0 6.7M18 14a6 6 0 0 1 3.5 5.5V21"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="m20 2 1 2.5L23 5l-2 .7L20 8l-.8-2.3L17 5l2.2-.5Z"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2 5.5M4 5v7h7M12 7v5l3 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header class="top">
+ <a class="brand" href="/" aria-label="Win at Chess home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M17 5 36 12C52 18 57 35 53 50H42c8-11 5-26-6-31 11 12 5 28-3 31H12c.5-8 7-11 13-15 4.7-3.2 6.9-7 6.5-11-3.3 5.3-7.9 5.8-12.1 6.8l-6.2 6.3L5 31l14.2-17.2L17 5ZM20 22l6-2.9a5 5 0 0 0-6 2.9ZM10 54h43l3.5 6H7z"/></svg><span>Win at Chess</span></a>
+ <span class="top-divider"></span><span class="top-label">Administration</span>
+ <a class="back-link" href="/"><svg class="icon"><use href="#i-back"/></svg> Back to chess</a>
+</header>
+<main>
+<section id="gate" class="gate">
+ <div class="gate-mark"><svg class="icon"><use href="#i-lock"/></svg></div>
+ <p class="eyebrow">Win at Chess</p><h1>Admin access</h1>
+ <p class="muted" id="gateIntro">Sign in with your administrator account to continue.</p>
+ <div id="signIn">
+  <button id="google" class="primary wide" type="button" disabled>Continue with Google</button>
+  <div class="or"><span>or use email</span></div>
+  <form id="emailForm"><label>Email<input id="email" type="email" autocomplete="username" required></label>
+  <label>Password<input id="accountPassword" type="password" autocomplete="current-password" required></label>
+  <button class="wide" type="submit" disabled>Sign in</button></form>
+ </div>
+ <form id="passwordForm" hidden>
+  <div class="identity" id="signedEmail"></div>
+  <label>Admin password<input id="adminPassword" type="password" autocomplete="current-password" maxlength="256" required></label>
+  <label class="check"><input id="showPassword" type="checkbox"> Show password</label>
+  <button class="primary wide" type="submit">Unlock dashboard</button>
+  <button class="quiet wide" id="switchAccount" type="button">Switch account</button>
+ </form>
+ <p id="gateMessage" class="message" role="status" aria-live="polite"></p>
+</section>
+<div id="dashboard" class="app" hidden>
+ <aside class="rail">
+  <nav aria-label="Administration">
+   <button data-view="overview"><svg class="icon"><use href="#i-overview"/></svg>Overview</button>
+   <button data-view="accounts"><svg class="icon"><use href="#i-users"/></svg>Accounts</button>
+   <button data-view="settings"><svg class="icon"><use href="#i-ai"/></svg>AI settings</button>
+   <button data-view="activity"><svg class="icon"><use href="#i-log"/></svg>Activity</button>
+  </nav>
+  <div class="rail-footer"><span class="avatar" aria-hidden="true">A</span><div class="rail-identity"><strong>Administrator</strong><small id="adminEmail"></small></div></div>
+  <button id="logout" class="lock"><svg class="icon"><use href="#i-lock"/></svg>Lock dashboard</button>
+ </aside>
+ <div class="workspace">
+  <div id="expiryWarning" class="message" role="status" hidden>Your admin session expires soon. Lock and unlock again to continue.</div>
+  <div id="notice" class="message" role="status" aria-live="polite" hidden></div>
+  <section id="overviewPanel" class="view">
+   <div class="page-head"><div><p class="eyebrow">Administration</p><h1>Overview</h1><p class="muted">Your account and AI configuration at a glance.</p></div><button id="refreshOverview">Refresh</button></div>
+   <div class="metrics">
+    <article class="metric"><div class="metric-icon"><svg class="icon"><use href="#i-ai"/></svg></div><p>Current model</p><strong id="modelMetric">-</strong><small id="modelThinking"></small><button class="text-link" data-go="settings">AI settings <svg class="icon"><use href="#i-right"/></svg></button></article>
+    <article class="metric"><div class="metric-icon"><svg class="icon"><use href="#i-users"/></svg></div><p>Default credits</p><strong id="creditMetric">—</strong><small>For accounts without a stored balance</small></article>
+    <article class="metric"><div class="metric-icon"><svg class="icon"><use href="#i-log"/></svg></div><p>Recorded AI requests</p><strong id="usageMetric">—</strong><small>Since managed credits were enabled</small></article>
+   </div>
+   <div class="section-head"><h2>Recent activity</h2><button class="text-link" data-go="activity">View activity <svg class="icon"><use href="#i-right"/></svg></button></div>
+   <div id="recentActivity" class="surface"></div>
+   <div class="section-head"><h2>Account management</h2><button class="primary" data-go="accounts">Open accounts</button></div>
+  </section>
+  <section id="accountsPanel" class="view" hidden>
+   <div class="page-head"><div><p class="eyebrow">Administration</p><h1>Accounts</h1><p class="muted">Review profiles, credit balances and access.</p></div><button id="refreshUsers">Refresh</button></div>
+   <form id="searchForm" class="search">
+    <label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" maxlength="254" placeholder="Exact email or user ID" aria-label="Exact email or user ID"></label>
+    <button class="primary" type="submit">Search</button><button id="clearSearch" type="button" class="quiet">Clear</button>
+   </form>
+   <div class="filter-row"><label>Show on this page <select id="filter"><option value="all">All accounts</option><option value="active">Active</option><option value="disabled">Disabled</option><option value="verified">Verified</option><option value="unverified">Unverified</option><option value="unlimited">Unlimited</option><option value="limited">Limited</option><option value="low">1–3 credits</option><option value="zero">Zero credits</option></select></label>
+    <label>Sort this page <select id="sort"><option value="default">Default order</option><option value="name">Name</option><option value="created">Newest accounts</option><option value="lastSignIn">Recent sign-in</option><option value="credits">Lowest credits</option></select></label></div>
+   <div class="surface table-wrap"><table><thead><tr><th>Account</th><th>Status</th><th>Credits</th><th>Last sign-in</th><th><span class="sr">Details</span></th></tr></thead><tbody id="users"></tbody></table><div id="usersState" class="empty" role="status"></div></div>
+   <div class="pager"><span id="pageLabel" class="muted"></span><div><button id="previous">Previous</button><button id="next">Next</button></div></div>
+  </section>
+  <section id="settingsPanel" class="view" hidden>
+   <div class="page-head"><div><p class="eyebrow">Administration</p><h1>AI settings</h1><p class="muted">Configure the chess coach and credit defaults.</p></div><button id="reloadSettings">Reload</button></div>
+   <div id="settingsState" class="message" role="status"></div>
+   <form id="settingsForm" hidden>
+    <div class="surface form-section"><h2>Model configuration</h2>
+     <label>OpenRouter model slug<input id="model" maxlength="200" required placeholder="provider/model"></label>
+     <div><button id="checkModel" type="button">Check model availability</button></div>
+     <p id="modelCheckState" class="message" role="status" hidden></p>
+     <label>Thinking level<select id="thinking"><option value="minimal">Minimal</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+     <small>Model support for structured output and reasoning varies by provider.</small>
+    </div>
+    <div class="surface form-section"><h2>Credit defaults</h2>
+     <label>Default credits<input id="defaultCredits" type="number" min="0" max="1000000" step="1" required></label>
+     <small>Applies to accounts without a stored balance. Existing balances remain unchanged.</small>
+    </div>
+    <div class="surface form-section"><h2>Coaching guidance</h2>
+     <label>Additional instructions<textarea id="instructions" rows="5" maxlength="3000" placeholder="Optional coaching style guidance"></textarea></label><small id="charCount"></small><small>Additional guidance supplements the core chess and annotation instructions.</small><button id="restoreGuidance" type="button">Restore saved guidance</button>
+    </div>
+    <div class="save-bar"><span id="settingsDirty" class="muted"></span><button id="discardSettings" type="button">Discard</button><button class="primary" type="submit">Save changes</button></div>
+   </form>
+  </section>
+  <section id="activityPanel" class="view" hidden>
+   <div class="page-head"><div><p class="eyebrow">Administration</p><h1>Activity</h1><p class="muted">Recorded administrative changes.</p></div><button id="refreshActivity">Refresh</button></div>
+   <div id="activityList" class="surface"></div><div class="pager"><span></span><button id="moreActivity">Load more</button></div>
+  </section>
+ </div>
+</div>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+ <div class="dialog-head"><div><p class="eyebrow">Account details</p><h2 id="detailTitle"></h2></div><button id="closeDetail" aria-label="Close account details">Close</button></div>
+ <p id="detailMeta" class="muted"></p><div id="detailMessage" class="message" role="status" hidden></div>
+ <div class="quick detail-tools"><button id="copyUid" type="button">Copy ID</button><button id="reloadDetail" type="button">Reload account</button></div>
+ <form id="accountEdit" class="form-section"><h3>Profile</h3>
+  <label>Display name<input id="editName" maxlength="100"></label>
+  <label>Email<input id="editEmail" type="email" maxlength="254" required></label>
+  <small>Changing an email requires verification again.</small>
+  <button class="primary" type="submit">Save profile</button>
+ </form>
+ <form id="creditEdit" class="form-section"><h3>AI credits</h3>
+  <p id="requests" class="muted"></p>
+  <label>Balance<input id="balance" type="number" min="0" max="1000000" step="1" required></label>
+  <div class="quick"><button type="button" data-grant="1">+1</button><button type="button" data-grant="3">+3</button><button type="button" data-grant="10">+10</button></div>
+  <div class="adjust"><label>Credit adjustment<input id="adjustAmount" type="number" min="-1000000" max="1000000" step="1" placeholder="e.g. -2 or 5"></label><button id="applyAdjustment" type="button">Apply adjustment</button></div>
+  <label class="check"><input id="unlimited" type="checkbox"> Unlimited access</label>
+  <small>The finite balance is kept when unlimited access is enabled.</small>
+  <button class="primary" type="submit">Save credits</button>
+ </form>
+ <div class="form-section danger-zone"><h3>Account actions</h3><p id="accountStatus" class="muted"></p><button id="toggleAccount">Disable account</button><button id="deleteAccount" class="danger">Delete account</button></div>
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+ <form id="confirmForm"><h2 id="confirmTitle"></h2><p id="confirmText" class="muted"></p>
+ <label id="confirmLabel" hidden>Type the account email or ID<input id="confirmValue" autocomplete="off"></label>
+ <div class="dialog-actions"><button id="cancelConfirm" type="button">Cancel</button><button id="acceptConfirm" class="primary" type="submit">Confirm</button></div></form>
+</dialog>
+<script type="module" src="/admin.js?v=2"></script>
+</body>
+</html>

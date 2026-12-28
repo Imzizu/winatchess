@@ -26,7 +26,7 @@ for(const file of manifest.files){
 console.log("Verified and unpacked "+manifest.files.length+" chess assets.");
 // Small source overrides can be redeployed without re-uploading the unchanged
 // compressed Stockfish and vision binaries. These are the editable client files.
-for(const file of ["index.html","auth.css","auth.js","auth-config.js","coach.js","admin.html","admin.css","admin.js"]){
+for(const file of ["index.html","style.css","play.css","auth.css","auth.js","auth-config.js","coach.js","admin.html","admin.css","admin.js"]){
   fs.copyFileSync(path.join(root,"client",file),path.join(dist,file));
 }
-console.log("Applied account UI and header source files.");
+console.log("Applied editable UI source files.");

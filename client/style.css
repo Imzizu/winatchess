@@ -5,7 +5,7 @@
  --light:#e7edf3;--dark:#577fa5;--from:#bbcf9a;--to:#97b686;
  --m1:#a6e95e;--m2:#69ccff;--m3:#ffaf62;--pad:clamp(20px,2vw,29px);
  --top:78px;--hist:60px;--gap:clamp(22px,2.35vw,36px);--margin:clamp(20px,3.45vh,48px);
- --side:clamp(364px,30.5vw,424px);--size:min(790px,100vw - var(--side) - var(--gap) - 88px,max(480px,100svh - var(--top) - var(--margin)*2 - var(--hist) - 45px));
+ --side:clamp(364px,30.5vw,424px);--size:min(790px,100vw - var(--side) - var(--gap) - 88px,max(480px,100svh - var(--top) - var(--margin)*2 - var(--hist) - 49px));
 }
 .green-arrows{--m1:#a5e452;--m2:#a5e452;--m3:#a5e452}
 *{box-sizing:border-box}
@@ -233,6 +233,16 @@ textarea{resize:vertical;font:500 .975rem/1.5 ui-monospace,monospace;overflow-wr
  .art{width:19%;top:8px}.paste-actions{margin-top:12px}.paste-actions button{height:41px}.fen-tools{margin-top:4px}
  #variations{gap:6px}.line{min-height:57px;padding-block:5px}.line-info{gap:1px}.line .pv{font-size:.875rem}
  #sidebar{gap:12px}
+}
+/* The board and move history determine the desktop row height. Keep both
+   sidebar cards within that row even when the engine has fewer or more lines. */
+@media (min-width:900px){
+ #sidebar{container:sidebar / size;min-height:0}
+ .play>.evaluation,.play>#boardWrap,.play>#nav{flex-shrink:0}
+ .engine{flex:1 1 0;min-height:0}
+ .engine>:not(#variations),#importer{flex-shrink:0}
+ #variations{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ .engine-msg{flex:1 0 auto;min-height:0;padding:10px 6px}
 }
 @media (max-width:899px){
  :root{--size:min(620px,100vw - 32px);--top:66px;--hist:52px;--margin:18px;--pad:22px}

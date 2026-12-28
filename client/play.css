@@ -33,7 +33,6 @@
  .compliment-badge{animation-name:compliment-fade}
  @keyframes compliment-fade{0%{opacity:0}13%,65%{opacity:1}100%{opacity:0}}
 }
-body.play-mode #variations{min-height:210px}
 .play-status{min-height:100%;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:11px;padding:15px 10px;color:var(--sub)}
 .play-status strong{font-size:1.05rem;font-weight:680;color:#f2f3f5}
 .play-status p{max-width:27ch;margin:0;font-size:.87rem;line-height:1.45}
@@ -43,8 +42,47 @@ body.play-mode #variations{min-height:210px}
 .play-status .status-icon svg{height:22px;width:22px}
 .play-mode #boardWrap[data-computer-turn=true] .square{cursor:default}
 .play-mode #boardWrap[data-computer-turn=true] .square[data-draggable]{cursor:default}
-@media(min-width:900px) and (max-height:829px){body.play-mode #variations{min-height:194px}.play-controls{margin-top:6px}}
-@media(min-width:900px) and (max-height:720px){body.play-mode #variations{min-height:183px}.play-field{gap:2px}.play-field select{min-height:29px;padding-block:5px}}
+@media(min-width:900px){
+ /* The extra play settings share the existing engine card's space. */
+ .play-mode .engine{padding-top:clamp(16px,2vh,22px)}
+ .play-mode .meta{margin-top:10px}
+ .play-mode .progress{margin-top:10px}
+ .play-mode .moves-heading{margin:12px 0 9px}
+ .play-mode .engine-tools{margin-top:10px;min-height:44px}
+ .play-mode .play-status{flex:1 0 auto;min-height:0;gap:7px;padding:8px 6px}
+ .play-mode .play-status .status-icon{width:34px;height:34px;border-radius:9px}
+ .play-mode .play-controls{margin-top:7px;gap:5px}
+ .play-mode .compliment-toggle{min-height:24px}
+}
+@media(min-width:900px) and (max-height:720px){.play-field{gap:2px}.play-field select{min-height:29px;padding-block:5px}}
+@container sidebar (max-height:700px){
+ /* Play cards only show the move, evaluation and Explain action. */
+ .play-mode .line{min-height:54px;padding-block:4px}
+ .play-mode #variations{gap:6px}
+}
+@container sidebar (max-height:630px){
+ .play-mode .engine{padding-top:14px}
+ .play-mode .meta{margin-top:5px}
+ .play-mode .play-controls{margin-top:4px;gap:4px}
+ .play-mode .progress{margin-top:6px}
+ .play-mode .moves-heading{margin:8px 0 7px}
+ .play-mode .engine-tools{margin-top:6px;min-height:42px}
+ .play-mode .play-status{display:grid;grid-template-columns:34px minmax(0,1fr);grid-auto-rows:auto;align-content:center;justify-content:center;justify-items:start;column-gap:10px;row-gap:4px;text-align:left;padding:5px 9px;max-width:300px;width:100%;margin-inline:auto}
+ .play-mode .play-status :is(.status-icon,.play-spinner){grid-column:1;grid-row:1/span 2;align-self:center}
+ .play-mode .play-status strong,.play-mode .play-status p{grid-column:2}
+ .play-mode .play-status p{font-size:.84rem;line-height:1.35}
+ .play-mode .play-status .action{grid-column:1/-1;justify-self:center;margin-top:4px}
+ .play-mode #variations{gap:5px}
+ .play-mode .line{min-height:50px;padding-block:2px}
+ .play-mode .line-end{gap:3px}
+ .play-mode .line-end .score{line-height:1}
+ .play-mode #importer:not(.coach-mode){padding-block:12px 8px}
+ .play-mode #importer.coach-mode{min-height:0;max-height:26cqh}
+ .play-mode #importer .paste-actions{margin-top:9px}
+ .play-mode #importer .paste-actions button{height:37px}
+ .play-mode #importer .fen-tools{margin-top:3px}
+ .play-mode #importer .fen-tools button{min-height:28px}
+}
 @media(max-width:899px){body.play-mode #variations{min-height:224px}}
 @media(max-width:500px){
  #playToggle{width:38px;min-width:38px;padding:0;gap:0}

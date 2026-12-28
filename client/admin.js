@@ -34,6 +34,7 @@ function clearDashboard(){
  if($('confirmDialog').open)$('confirmDialog').close();
  if(confirmResolve){confirmResolve(false);confirmResolve=null}
  for(const id of ['users','recentActivity','activityList','adminEmail','detailTitle','detailMeta','requests','accountStatus','modelMetric','modelThinking','creditMetric','usageMetric','pageLabel','charCount','settingsDirty'])$(id).replaceChildren();
+ $('adminEmail').removeAttribute('title');delete $('settingsDirty').dataset.dirty;
  for(const id of [...fields,'search','editName','editEmail','balance','adjustAmount','confirmValue'])$(id).value='';
  $('expiryWarning').hidden=true;$('showPassword').checked=false;$('adminPassword').type='password';
  $('unlimited').checked=false;$('settingsForm').hidden=true;msg('detailMessage');msg('notice');msg('settingsState');msg('modelCheckState');
@@ -64,6 +65,7 @@ function updateControls(){
  $('moreActivity').hidden=!state.activityNext;
  $('discardSettings').disabled=!state.settingsDirty;
  $('settingsDirty').textContent=state.settingsDirty?'Unsaved changes':'Saved';
+ $('settingsDirty').dataset.dirty=String(state.settingsDirty);
  $('charCount').textContent=$('instructions').value.length+' / 3000 characters';
 }
 function setExpiry(exp){
@@ -75,7 +77,7 @@ function setExpiry(exp){
 }
 async function unlock(){
  const session=await api('session');rememberLock(false);setExpiry(session.expiresAt);
- $('gate').hidden=true;$('dashboard').hidden=false;$('adminEmail').textContent=session.email;
+ $('gate').hidden=true;$('dashboard').hidden=false;$('adminEmail').textContent=session.email;$('adminEmail').title=session.email;
  const view=currentRoute();state.view=view;showView(view);
  if(view==='overview')await loadOverview();if(view==='accounts')await loadUsers();
  if(view==='settings')await loadSettings();if(view==='activity')await loadActivity(true);
